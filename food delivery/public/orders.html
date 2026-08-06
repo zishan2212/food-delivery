@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Orders | Hotray</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/"
+        ><span class="brand-mark">✦</span><span>hot<br /><b>ray</b></span></a
+      >
+      <nav class="page-nav">
+        <a href="/">Home</a><a href="/account.html">Account</a>
+      </nav>
+    </header>
+    <main class="page-shell">
+      <p class="eyebrow">Delivery desk</p>
+      <h1>Track your<br /><em>order.</em></h1>
+      <form class="track-form" id="track">
+        <input required placeholder="Order ID e.g. NM-739911" /><button
+          class="checkout-button"
+        >
+          Track order <span>→</span>
+        </button>
+      </form>
+      <div class="info-panel" id="result">
+        Enter an order ID to see its latest delivery status.
+      </div>
+    </main>
+    <script>
+      document.querySelector("#track").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const id = e.target.querySelector("input").value.trim();
+        const r = await fetch("/api/orders/" + id);
+        const o = await r.json();
+        document.querySelector("#result").innerHTML = r.ok
+          ? `<span class="eyebrow">${o.orderId}</span><strong>${o.status}</strong><p>Estimated arrival: ${o.estimate}</p>${o.items?.length ? `<p><strong>Items ordered:</strong></p><ul>${o.items.map(item => `<li>${item.quantity}× ${item.name}</li>`).join('')}</ul>` : ''}`
+          : "We could not find that order yet.";
+      });
+    </script>
+  </body>
+</html>

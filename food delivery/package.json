@@ -1,0 +1,9 @@
+{
+  "name": "hotray",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A compact food delivery website with a Node server.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

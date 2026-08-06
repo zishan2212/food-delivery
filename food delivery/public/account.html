@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Account | Hotray</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/"
+        ><span class="brand-mark">✦</span><span>hot<br /><b>ray</b></span></a
+      >
+      <nav class="page-nav">
+        <a href="/">Home</a><a href="/orders.html">Orders</a>
+      </nav>
+    </header>
+    <main class="page-shell">
+      <p class="eyebrow">Your hotray</p>
+      <h1>Account<br /><em>details.</em></h1>
+      <section class="info-panel">
+        <span class="eyebrow">Signed in as</span
+        ><strong id="email">Guest</strong>
+        <p>
+          Your account keeps checkout quick and your delivery details close.
+        </p>
+        <button
+          class="checkout-button"
+          onclick="localStorage.removeItem('hotray-user');location.href='/'"
+        >
+          Sign out <span>→</span>
+        </button>
+      </section>
+    </main>
+    <script>
+      document.querySelector("#email").textContent =
+        localStorage.getItem("hotray-user") || "Guest";
+    </script>
+  </body>
+</html>

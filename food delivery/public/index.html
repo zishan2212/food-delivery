@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hotray | Late-night comfort, delivered</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <section class="login-gate" id="loginGate">
+      <div class="login-card">
+        <a class="brand" href="#"
+          ><span class="brand-mark">✦</span><span>hot<br /><b>ray</b></span></a
+        >
+        <p class="eyebrow">The after-hours table</p>
+        <h1>Good food<br /><em>starts here.</em></h1>
+        <p class="login-copy">
+          Sign in to order from the city's best late-night kitchens.
+        </p>
+        <form id="loginForm">
+          <input type="email" required placeholder="Email address" /><input
+            type="password"
+            required
+            placeholder="Password"
+          /><button class="checkout-button" type="submit">
+            Enter Hotray <span>→</span>
+          </button>
+        </form>
+        <small>New here? Any email works for this demo.</small>
+      </div>
+    </section>
+    <header class="topbar">
+      <a class="brand" href="#top"
+        ><span class="brand-mark">✦</span><span>hot<br /><b>ray</b></span></a
+      >
+      <div class="delivery-note">
+        <span class="pulse"></span
+        ><span>Delivering tonight<br /><b>to your doorstep</b></span>
+      </div>
+      <div class="account">
+        <nav class="page-nav">
+          <a href="/account.html">Account</a><a href="/orders.html">Orders</a>
+        </nav>
+        <span id="userEmail"></span
+        ><button
+          class="cart-button"
+          id="cartButton"
+          aria-label="Open your basket"
+        >
+          <span>Basket</span><strong id="cartCount">0</strong>
+        </button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Good food after dark</p>
+          <h1>Cravings<br /><em>have a curfew.</em></h1>
+          <p class="hero-text">
+            Your city's best late-night plates, picked with care and brought to
+            the door while they're still singing.
+          </p>
+          <a class="hero-link" href="#menu"
+            >Browse tonight's menu <span>↓</span></a
+          >
+        </div>
+        <div class="hero-visual">
+          <div class="hero-stamp">OPEN<br /><span>til late</span></div>
+          <img
+            src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1100&q=85"
+            alt="Fresh pizza on a table"
+          />
+          <div class="hero-caption">
+            <span>01 / 04</span><b>Fire-kissed<br />pizza</b>
+          </div>
+        </div>
+      </section>
+
+      <section class="menu-wrap" id="menu">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">The night shift</p>
+            <h2>Tonight's menu</h2>
+          </div>
+          <span class="hours">18:00 — 02:00</span>
+        </div>
+        <nav class="filters" aria-label="Menu categories">
+          <button class="active" data-category="all">Everything</button
+          ><button data-category="mains">Mains</button
+          ><button data-category="small">Small plates</button
+          ><button data-category="sweet">Sweet things</button>
+        </nav>
+        <div class="menu-grid" id="menuGrid"></div>
+      </section>
+
+      <section class="promise">
+        <div class="promise-number">03</div>
+        <div>
+          <p class="eyebrow">Our promise</p>
+          <h2>We don't do<br /><em>sad deliveries.</em></h2>
+        </div>
+        <p>
+          Every dish is made to travel well, packed thoughtfully, and dispatched
+          at the exact right moment. No soggy fries on our watch.
+        </p>
+      </section>
+    </main>
+
+    <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+      <div class="drawer-head">
+        <h2>Your basket</h2>
+        <button id="closeCart" aria-label="Close basket">×</button>
+      </div>
+      <div id="cartItems" class="cart-items">
+        <p class="empty-cart">Your basket is waiting for a good idea.</p>
+      </div>
+      <div class="delivery-estimate">
+        Estimated arrival <strong>25-35 min</strong>
+      </div>
+      <button class="premium-toggle" id="fastDelivery">
+        ⚡ Fast delivery <span>15-20 min · +$4</span>
+      </button>
+      <p class="discount-note" id="discountNote">First delivery: 20% off</p>
+      <div class="cart-total">
+        <span>Total</span><strong id="cartTotal">$0.00</strong>
+      </div>
+      <button class="checkout-button" id="checkoutButton" disabled>
+        Checkout <span>→</span>
+      </button>
+    </aside>
+    <div class="overlay" id="overlay"></div>
+
+    <div class="modal" id="checkoutModal" aria-hidden="true">
+      <button class="modal-close" id="closeModal">×</button>
+      <p class="eyebrow">Almost there</p>
+      <h2>Where should we send it?</h2>
+      <form id="checkoutForm">
+        <label
+          >Your name<input
+            name="name"
+            required
+            placeholder="Jamie Lee" /></label
+        ><label
+          >Delivery address<input
+            name="address"
+            required
+            placeholder="12 Market Street" /></label
+        ><label
+          >Phone number<input
+            name="phone"
+            required
+            placeholder="(555) 123-4567" /></label
+        ><button class="checkout-button" type="submit">
+          Place order <span>→</span>
+        </button>
+      </form>
+      <p class="form-message" id="formMessage"></p>
+      <div class="order-status" id="orderStatus"></div>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>

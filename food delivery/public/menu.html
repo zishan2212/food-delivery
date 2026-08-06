@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dish | Hotray</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/"
+        ><span class="brand-mark">✦</span><span>hot<br /><b>ray</b></span></a
+      >
+      <nav class="page-nav">
+        <a href="/">Home</a><a href="/account.html">Account</a
+        ><a href="/orders.html">Orders</a>
+      </nav>
+    </header>
+    <main class="page-shell" id="dish"></main>
+    <script>
+      const foods = [
+        [
+          "Midnight Margherita",
+          "San Marzano, torn basil, hot honey",
+          18,
+          "House favorite",
+          "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=1000&q=85",
+        ],
+        [
+          "Crispy chili wings",
+          "Charred lime, sesame, cool ranch",
+          14,
+          "Spicy",
+          "https://images.unsplash.com/photo-1527477396000-e27163b481c2?auto=format&fit=crop&w=1000&q=85",
+        ],
+        [
+          "Green room noodles",
+          "Garlic oil, greens, peanut crunch",
+          16,
+          "Vegetarian",
+          "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1000&q=85",
+        ],
+        [
+          "Salted miso cookie",
+          "Brown butter, dark chocolate, flaky salt",
+          7,
+          "Sweet thing",
+          "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=1000&q=85",
+        ],
+        [
+          "Market fries",
+          "Curry leaf salt, tamarind ketchup",
+          9,
+          "Snack attack",
+          "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=1000&q=85",
+        ],
+        [
+          "Black sesame sundae",
+          "Vanilla soft serve, fudge, crunch",
+          10,
+          "New",
+          "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1000&q=85",
+        ],
+      ];
+      const food =
+        foods[
+          (Number(new URLSearchParams(location.search).get("id")) || 1) - 1
+        ] || foods[0];
+      document.querySelector("#dish").innerHTML =
+        `<a class="back-link" href="/#menu">← Back to menu</a><section class="dish-page"><img src="${food[4]}" alt="${food[0]}"><div class="dish-copy"><p class="eyebrow">${food[3]}</p><h1>${food[0]}</h1><p>${food[1]}</p><strong>$${food[2]}.00</strong><div class="info-panel"><b>First delivery offer</b><span>Save 20% on your first order</span><label><input type="checkbox" id="fast"> ⚡ Fast delivery · 15-20 min · +$4</label></div><button class="checkout-button" id="order">Add & order <span>→</span></button><div class="delivery-estimate">Estimated arrival <b id="estimate">25-35 min</b></div></div></section>`;
+      const fast = document.querySelector("#fast");
+      fast.addEventListener(
+        "change",
+        () =>
+          (document.querySelector("#estimate").textContent = fast.checked
+            ? "15-20 min"
+            : "25-35 min"),
+      );
+      document
+        .querySelector("#order")
+        .addEventListener(
+          "click",
+          () =>
+            (location.href = `/?add=${foods.indexOf(food) + 1}${fast.checked ? "&fast=1" : ""}`),
+        );
+    </script>
+  </body>
+</html>
